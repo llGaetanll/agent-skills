@@ -296,7 +296,8 @@ Spell words out: `server-main`, not `srv-main`.
 ## Going further
 
 - `references/testing.md` — the test harness: a slice of events in, ordered
-  action patterns out, batching as syntax, where the tests live, and how to
+  action patterns out, batching as syntax, pinning a value and asserting on a
+  binding, what an assertion is allowed to say, where the tests live, and how to
   build the macro. **Read this before writing tests for a machine.**
 - `references/logging.md` — logging a turn so it can be replayed: two lines per
   turn, the build sha on every line, nothing prints, the log rotates.

@@ -51,6 +51,13 @@ print it. Keep the properties that matter: batching is explicit, the count is
 checked before the predicates, and the failure message names the batch index,
 the position, the predicate and the value that arrived.
 
+The two forms `testing.md` adds to the pattern also have stand-ins, and they
+matter for the same reason — they keep an assertion on a value attached to the
+action that carried it instead of loose at the foot of the test. Pinning is a
+predicate comparing a serialization of the action to a string written by hand;
+binding is an expectation that carries a callback run once the predicate passes,
+which asserts on the part of the action the test is about.
+
 ## Python
 
 Frozen dataclasses in a union, matched with `match`:
