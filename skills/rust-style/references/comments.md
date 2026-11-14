@@ -5,6 +5,9 @@
 An agent writing or changing code writes no comments: none at the top of a
 file, above a function, on a field, or inside a function body.
 
+If a change makes an existing comment false, delete it. Rewriting it is the
+commenting pass's job.
+
 ## The commenting pass
 
 Comments are added in a separate pass, by an agent whose only job is the
