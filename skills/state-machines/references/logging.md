@@ -14,11 +14,6 @@ entry point was called with and the unit a replay would feed back in.
 2026-08-24T18:42:03.402Z 6e917a6 TRACE state <- actions id=17 n=3 [CloseWindow("menu-wifi"), OpenWindow("menu-bt"), SetVars(…)]
 ```
 
-**Turns log at trace level.** A turn happens on every tick and every IO
-result, so it is the noisiest thing a program does, and at info it drowns
-everything else. Logging turns at all is a stopgap: they belong in binary
-telemetry, which can be recorded in full and filtered later.
-
 `->` and `<-` mean only *what went in* and *what came out*. Anything the runtime
 then makes of an action is a decision of its own and gets its own line.
 
