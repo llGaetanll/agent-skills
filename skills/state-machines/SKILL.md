@@ -253,6 +253,12 @@ is where the question gets asked.
 parent routes each event down as it applies it, then asks each child for its
 actions afterwards. Nothing about a child changes when it stops being a child.
 
+**Do not use it as an outbox.** Pushing actions onto a field while handling an
+event and draining it at emit time looks the same from outside and gets none of
+the benefit: the decisions were still made one event at a time. What the emit
+reads is *state*, and what it emits is the gap between what the state says
+should be true and what has already been asked for.
+
 ### Lifecycle at the top
 
 A machine that starts and stops says so first, as one enum:
@@ -271,12 +277,6 @@ variant for its phase. Startup state then cannot outlive startup: once the
 machine is `Started`, there is no `StateStartup` left to read by mistake. The
 parent routes events to the phase it is in, and the phase is the parent's to
 change.
-
-**Do not use it as an outbox.** Pushing actions onto a field while handling an
-event and draining it at emit time looks the same from outside and gets none of
-the benefit: the decisions were still made one event at a time. What the emit
-reads is *state*, and what it emits is the gap between what the state says
-should be true and what has already been asked for.
 
 ## Matching a request to its result
 
