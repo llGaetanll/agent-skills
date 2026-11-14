@@ -145,7 +145,7 @@ Every waiting rule is then arithmetic the machine can do on the spot:
 
 ```rust
 if self.now.duration_since(self.last_sampled) >= self.interval {
-    actions.push(Action::ToProbe(ActionProbe::Sample { what }));
+    actions.push(Action::ToProbe { action: ActionProbe::Sample { what } });
     self.last_sampled = self.now;
 }
 ```
@@ -170,19 +170,24 @@ they came from and where they are going:
 
 ```rust
 enum Event {
-    FromUi(EventUi),          // a click, a menu toggled
-    FromClock(EventClock),    // a tick
-    FromProbe(EventProbe),    // a snapshot arrived, a command failed
+    FromUi { event: EventUi },          // a click, a menu toggled
+    FromClock { event: EventClock },    // a tick
+    FromProbe { event: EventProbe },    // a snapshot arrived, a command failed
 }
 
 enum Action {
-    ToUi(ActionUi),           // render this, open that
-    ToProbe(ActionProbe),     // sample this now
+    ToUi { action: ActionUi },          // render this, open that
+    ToProbe { action: ActionProbe },    // sample this now
 }
 ```
 
 Grouping by origin keeps a match readable as the program grows, and makes a
 recorded log read as a story rather than a flat list.
+
+The variants are structs, not tuples, so a group can grow a field beside its
+payload without changing shape: `ToStore { request_id, action }` is the same
+variant with one more name in it (see [Matching a request to its
+result](#matching-a-request-to-its-result)).
 
 ## The shape of the machine
 
@@ -201,9 +206,9 @@ impl State {
 
     fn handle_event(&mut self, event: &Event) {
         match event {
-            Event::FromUi(e) => self.handle_event_ui(e),
-            Event::FromClock(e) => self.handle_event_clock(e),
-            Event::FromProbe(e) => self.handle_event_probe(e),
+            Event::FromUi { event } => self.handle_event_ui(event),
+            Event::FromClock { event } => self.handle_event_clock(event),
+            Event::FromProbe { event } => self.handle_event_probe(event),
         }
     }
 
