@@ -320,11 +320,15 @@ out sit at the same depth:
 impl Runtime {
     pub fn run() { … }                                 // the only public fn
 
-    fn perform_actions(&self, actions: &[Action]) { … }
-    fn perform_action(&self, action: &Action) { … }    // dispatch only
-    fn perform_action_probe(&self, action: &ActionProbe) { … }
+    fn perform_actions(&mut self, actions: &[Action], events: &mut Vec<Event>) { … }
+    fn perform_action(&mut self, action: &Action, events: &mut Vec<Event>) { … }
+    fn perform_action_probe(&mut self, action: &ActionProbe, events: &mut Vec<Event>) { … }
 }
 ```
+
+`perform_action` only dispatches. Each performer below it takes the turn's
+event buffer and pushes its own result, at the bottom, where the result is
+known. Nothing in between hands an event back up the stack.
 
 One turn is: collect events, hand them all to the machine, ask it for the
 actions they add up to, carry those out, log both. Whatever the IO produces
