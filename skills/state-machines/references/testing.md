@@ -11,7 +11,7 @@ in a language without macros, one small helper — instead.
 ## The harness
 
 ```rust
-eval!(&mut state,
+eval!(&mut machine,
     < EventUi::Started,
     > Action::ToProbe { action: ActionProbe::Sample { what: Probe::Wifi } },
     > Action::ToUi { action: ActionUi::Render { .. } },
@@ -96,7 +96,7 @@ the test, so a failure already knows which action it was about.
 time — staleness, backoff, a debounce — sends one:
 
 ```rust
-eval!(&mut state,
+eval!(&mut machine,
     < EventClock::Tick { now: T0 + Duration::from_secs(FRESH_FOR) },
     < EventUi::Requested { force: false },
     > Action::ToProbe { action: ActionProbe::Sample { .. } },
@@ -125,9 +125,9 @@ binding block, which is where that claim was trying to go.
 the program itself calls, compared to a value:
 
 ```rust
-eval!(&mut state, … );
+eval!(&mut machine, … );
 
-assert_eq!(state.entries().len(), 2, "the ledger must not empty itself");
+assert_eq!(machine.entries().len(), 2, "the ledger must not empty itself");
 ```
 
 That split is deliberate. The macro owns the one thing that is awkward by hand —
@@ -262,4 +262,4 @@ deciding it.
 actually happened: buttons mashed, a drag racing a poll, a restart mid-flight.
 Each one becomes a rule that cannot regress. The bug where one transaction
 appeared three times was six lines: two `TransactionsLoaded` events carrying an
-entry the ledger already held, and `assert_eq!(state.entries().len(), 2)`.
+entry the ledger already held, and `assert_eq!(machine.entries().len(), 2)`.

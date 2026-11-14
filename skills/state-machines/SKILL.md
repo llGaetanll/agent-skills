@@ -193,7 +193,7 @@ The machine owns its state and mutates it in place. Applying events and asking
 for actions are two separate calls:
 
 ```rust
-impl State {
+impl Machine {
     pub fn handle_events(&mut self, events: &[Event]) {
         for event in events {
             self.handle_event(event);
@@ -236,8 +236,8 @@ every doubled command, every window closed a frame after it opened, comes from
 answering an event before the batch is over.
 
 ```rust
-state.handle_events(&events);
-state.emit_actions(&mut actions);
+machine.handle_events(&events);
+machine.emit_actions(&mut actions);
 ```
 
 **Emitting takes `&mut self`, and that is not an oversight.** The derived
@@ -261,22 +261,27 @@ should be true and what has already been asked for.
 
 ### Lifecycle at the top
 
-A machine that starts and stops says so first, as one enum:
+A machine that starts and stops says so first, as one enum, held in the
+machine's `state` field:
 
 ```rust
-enum Lifecycle {
+struct MachineDaemon {
+    state: StateDaemon,
+}
+
+enum StateDaemon {
     Stopped,
-    Starting(StateStartup),
-    Started(StateStarted),
+    Starting(MachineStarting),
+    Started(MachineStarted),
     Stopping,
 }
 ```
 
-Each phase with work of its own is a sub-machine, and it lives inside the
-variant for its phase. Startup state then cannot outlive startup: once the
-machine is `Started`, there is no `StateStartup` left to read by mistake. The
-parent routes events to the phase it is in, and the phase is the parent's to
-change.
+Each phase with work of its own is a sub-machine, named after its variant, and
+it lives inside the variant for its phase. Startup state then cannot outlive
+startup: once the machine is `Started`, there is no `MachineStarting` left to
+read by mistake. The parent routes events to the phase it is in, and the phase
+is the parent's to change.
 
 ## Matching a request to its result
 
@@ -346,7 +351,8 @@ listing sorts by kind and says what it is at a glance:
 
 | Thing | Type | File |
 | --- | --- | --- |
-| The machine | `StateBar`, `StateWifi` | `state_bar.rs`, `state_wifi.rs` |
+| The machine | `MachineBar`, `MachineWifi` | `machine_bar.rs`, `machine_wifi.rs` |
+| Its phases | `StateBar`, `StateWifi` | beside the machine, in the same file |
 | The IO half | `RuntimeDaemon` | `runtime_daemon.rs` |
 | Events | `EventUi`, `EventProbe` | `event_ui.rs`, `event_probe.rs` |
 | Actions | `ActionUi`, `ActionProbe` | `action_ui.rs`, `action_probe.rs` |

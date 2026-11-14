@@ -20,7 +20,7 @@ type Action =
   | { to: "ui"; ui: ActionUi }
   | { to: "probe"; probe: ActionProbe };
 
-class State {
+class Machine {
   #now: number = 0;
   #lastSampled: number = 0;
 
@@ -39,7 +39,7 @@ merely discouraged. Keep the state class free of `async`: if a method is
 The test harness is a function rather than a macro:
 
 ```ts
-evaluate(state, [
+evaluate(machine, [
   { events: [started()], expect: [isSample("wifi"), isRender] },
   { events: [toggle("wifi"), toggle("bt")], expect: [isRender] },
 ]);
@@ -69,7 +69,7 @@ class Tick:
 
 Event = Tick | MenuToggled | SnapshotArrived
 
-class State:
+class Machine:
     def handle_events(self, events: Sequence[Event]) -> None:
         for e in events:
             self._handle_event(e)
