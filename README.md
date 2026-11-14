@@ -10,6 +10,7 @@ agent should load only when it needs it.
 | Skill | What it covers |
 | --- | --- |
 | [state-machines](skills/state-machines/SKILL.md) | Building a program as a deterministic machine: events in, actions out, IO at the edge, replayable logs, pattern-based tests. |
+| [rust-style](skills/rust-style/SKILL.md) | House style for Rust: rustfmt on nightly with item-level imports, a pre-commit hook, spacing, tracing-only logging, and when comments get written. |
 
 ## Using them
 
