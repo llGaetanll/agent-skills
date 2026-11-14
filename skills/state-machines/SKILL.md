@@ -110,6 +110,12 @@ A new machine follows all of them.
    written for types you control. Map foreign data onto your own types at the
    edge, where the parsing already happens.
 
+10. **The alphabet grows only on demand.** A group or variant is added when a
+    flow being built needs it, never ahead of it. An empty group or a variant
+    nothing sends is a guess about the program's future, and every guess is a
+    name the whole program shares and matches on. A missing variant costs one
+    line to add later; a wrong one has to be taken back out of every match.
+
 ## Waiting without sleeping
 
 A machine often needs to wait: back off before retrying, hold a notification
