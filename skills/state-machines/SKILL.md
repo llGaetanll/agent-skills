@@ -261,8 +261,8 @@ A machine that starts and stops says so first, as one enum:
 enum Lifecycle {
     Stopped,
     Starting(StateStartup),
-    Started,
-    Stopping { reason: String },
+    Started(StateStarted),
+    Stopping,
 }
 ```
 
