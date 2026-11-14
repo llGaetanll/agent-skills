@@ -65,8 +65,10 @@ A new machine follows all of them.
 2. **Time arrives as an event.** The clock is read at the edge, by the runtime,
    and sent in as an ordinary event like any other. Nothing inside reads one —
    that is what makes a replay land where it did the first time. Same for
-   randomness, environment, and IO results. See [Waiting without
-   sleeping](#waiting-without-sleeping).
+   randomness, environment, and IO results. Startup is an event too: the
+   runtime parses its arguments and reads the environment, and sends the raw
+   values in. What they default to is a rule, so the machine resolves it. See
+   [Waiting without sleeping](#waiting-without-sleeping).
 
 3. **Nothing derived is stored.** Filtering, grouping, totals, the rendered
    view, the request plan — computed on the way out. A field that could be
