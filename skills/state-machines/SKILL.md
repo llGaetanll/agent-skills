@@ -275,6 +275,36 @@ the benefit: the decisions were still made one event at a time. What the emit
 reads is *state*, and what it emits is the gap between what the state says
 should be true and what has already been asked for.
 
+## Matching a request to its result
+
+An action that asks for something and the event that answers it are one
+exchange, and the machine has to know which answer belongs to which question.
+So an action that expects a result carries an ID, and the event bringing the
+result back echoes it:
+
+```rust
+enum Action {
+    ToStore { request_id: RequestIdStore, action: ActionStore },
+}
+
+enum Event {
+    FromStore { request_id: RequestIdStore, event: EventStore },
+}
+```
+
+- **The machine mints the ID** from a counter in its own state. The runtime
+  only echoes it, so a replay mints the same IDs.
+- **A result the machine is not waiting on is ignored.** The step that asked
+  holds the ID it is waiting for, and an answer carrying any other ID is stale
+  or stray. Dropping it is what makes a late reply after a retry harmless.
+- **One ID type per destination.** `RequestIdStore` and `RequestIdNet` are
+  different types, so an ID for one kind of request cannot be read as another.
+  Drawing them all from one counter keeps every ID in a log unique.
+
+This fits exchanges that are one to one: one action out, one event back. Many
+are. An action answered by a stream of events, by none, or by events that also
+arrive unasked needs more than an ID, and is its own design problem.
+
 ## The runtime on the other side
 
 Every program is two pieces: a machine that decides and a runtime that acts.
