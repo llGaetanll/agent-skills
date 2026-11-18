@@ -11,6 +11,7 @@ agent should load only when it needs it.
 | --- | --- |
 | [state-machines](skills/state-machines/SKILL.md) | Building a program as a deterministic machine: events in, actions out, IO at the edge, replayable logs, pattern-based tests. |
 | [rust-style](skills/rust-style/SKILL.md) | House style for Rust: rustfmt on nightly with item-level imports, a pre-commit hook, spacing, tracing-only logging, and when comments get written. |
+| [web-projects](skills/web-projects/SKILL.md) | How a web project is laid out and run: a service per container, a port scheme that keeps projects on one machine apart, HTML sketches, and two scripts — dev and deploy. |
 
 ## Using them
 
