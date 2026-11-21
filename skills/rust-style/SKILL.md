@@ -2,10 +2,11 @@
 name: rust-style
 description: >
   House style for Rust code: formatting, imports, file layout, clippy, spacing, logging, naming of
-  unused things, and comments. Use whenever writing, editing, or reviewing Rust, setting up a new
-  Rust repo, or adding a commit hook. Trigger on: Rust, cargo, rustfmt, clippy, lints, imports, use
-  statements, module layout, one type per file, println, eprintln, logging, tracing, comments, doc
-  comments, pre-commit hook, code style.
+  unused things, CLI argument parsing, and comments. Use whenever writing, editing, or reviewing
+  Rust, setting up a new Rust repo, or adding a commit hook. Trigger on: Rust, cargo, rustfmt,
+  clippy, lints, imports, use statements, module layout, one type per file, println, eprintln,
+  logging, tracing, comments, doc comments, pre-commit hook, code style, clap, CLI, command-line
+  arguments.
 ---
 
 # Rust style
@@ -73,6 +74,22 @@ fn next(&mut self) -> u64 {
     self.next += 1;
 
     id
+}
+```
+
+## CLI
+
+Command-line arguments come from `clap`'s derive API: a struct (or enum of
+subcommands) with `#[derive(Parser)]`, parsed once in `main` with
+`Args::parse()`. Never hand-roll `std::env::args` parsing or use clap's
+builder API.
+
+```rust
+#[derive(Parser)]
+struct Args {
+    /// Address to listen on
+    #[arg(long, default_value = "127.0.0.1:8080")]
+    listen: SocketAddr,
 }
 ```
 
