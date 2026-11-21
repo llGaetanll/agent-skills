@@ -172,6 +172,12 @@ fetch lands is the next test's claim.
 
 ## How it is built
 
+**It is already built.** The macro lives at github.com/llGaetanll/eval,
+checked out at `~/files/github/eval` — one copy for every project. Depend on
+it (`eval = { git = "https://github.com/llGaetanll/eval" }`, or a `path`
+dependency to the sibling checkout when offline); never reimplement it. The
+notes below describe that implementation, for changing it.
+
 A proc macro, a couple of hundred lines. Worth knowing because the decisions are
 small and each one shows up in the failure messages:
 
