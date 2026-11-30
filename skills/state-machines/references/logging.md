@@ -10,8 +10,8 @@ per element — the batch is the unit that matters, because it is the unit the
 entry point was called with and the unit a replay would feed back in.
 
 ```
-2026-08-24T18:42:03.401Z 6e917a6 TRACE state -> events id=17 n=2 [MenuToggle(Wifi), MenuToggle(Bt)]
-2026-08-24T18:42:03.402Z 6e917a6 TRACE state <- actions id=17 n=3 [CloseWindow("menu-wifi"), OpenWindow("menu-bt"), SetVars(…)]
+2026-08-24T18:42:03.401Z 6e917a6 TRACE -> id=17 n=2 [MenuToggle(Wifi), MenuToggle(Bt)]
+2026-08-24T18:42:03.402Z 6e917a6 TRACE <- id=17 n=3 [CloseWindow("menu-wifi"), OpenWindow("menu-bt"), SetVars(…)]
 ```
 
 `->` and `<-` mean only *what went in* and *what came out*. Anything the runtime

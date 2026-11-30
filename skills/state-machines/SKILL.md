@@ -329,9 +329,13 @@ impl Runtime {
 }
 ```
 
-`perform_action` only dispatches. Each performer below it takes the turn's
-event buffer and pushes its own result, at the bottom, where the result is
-known. Nothing in between hands an event back up the stack.
+`perform_action` only dispatches. Each performer below it pushes its own
+result, at the bottom, where the result is known: into the turn's event buffer
+when the work is synchronous, or as a future that resolves to the answering
+event when it is not. Nothing in between hands an event back up the stack.
+
+For an async program, start from `references/runtime.md`: the loop, the set of
+in-flight futures, signal handling, and where errors go.
 
 One turn is: collect events, hand them all to the machine, ask it for the
 actions they add up to, carry those out, log both. Whatever the IO produces
@@ -369,6 +373,10 @@ Spell words out: `server-main`, not `srv-main`.
   action patterns out, batching as syntax, pinning a value and asserting on a
   binding, what an assertion is allowed to say, where the tests live, and how to
   build the macro. **Read this before writing tests for a machine.**
+- `references/runtime.md` — a starter async runtime in Rust on tokio: one
+  loop, in-flight calls as a `FuturesUnordered` of thunks, signals on their own
+  channel, failures as events, and the machine saying when to stop. **Start a
+  new runtime from this.**
 - `references/logging.md` — logging a turn so it can be replayed: two lines per
   turn, the build sha on every line, nothing prints, the log rotates.
 - `references/languages.md` — the same shape in TypeScript, Python, and Go, and
